@@ -108,7 +108,7 @@ public final class KitPressClient implements ClientModInitializer {
         put(inv, 23, stack(Items.TNT_MINECART, 16));
         put(inv, 24, stack(Items.ENDER_PEARL, 61));
         put(inv, 25, stack(Items.GOLDEN_APPLE, 128));
-        put(inv, 26, enchanted(player, Items.ELYTRA, "unbreaking", 3, "mending", 1));
+        // The Elytra is equipped below, so row 2 slot 9 stays empty.
 
         // Main inventory row 3.
         put(inv, 27, stack(Items.ARROW, 512));
@@ -121,17 +121,15 @@ public final class KitPressClient implements ClientModInitializer {
         put(inv, 34, stack(Items.EXPERIENCE_BOTTLE, 296));
         // Row 3, slot 9 remains empty.
 
-        // Equip the second (Protection IV) armor set. Copies remain in row 2.
-        player.setItemSlot(EquipmentSlot.HEAD, protHelmet.copy());
-        player.setItemSlot(EquipmentSlot.CHEST, protChest.copy());
-        player.setItemSlot(EquipmentSlot.LEGS, protLegs.copy());
-        player.setItemSlot(EquipmentSlot.FEET, protBoots.copy());
-
-        // Preserve existing Ender Chest contents when storing the rest of the
-        // Blast Protection set. If it is full, safely drop the item at the player.
-        stashOrDrop(player, blastHelmet);
-        stashOrDrop(player, blastLegs);
-        stashOrDrop(player, blastBoots);
+        // Equip the requested Blast Protection IV pieces and Elytra.
+        // The Protection IV set remains in row 2, while the Blast Protection
+        // chestplate remains exclusively in hotbar slot 8.
+        ItemStack equippedElytra = enchanted(player, Items.ELYTRA,
+                "unbreaking", 3, "mending", 1);
+        player.setItemSlot(EquipmentSlot.HEAD, blastHelmet);
+        player.setItemSlot(EquipmentSlot.CHEST, equippedElytra);
+        player.setItemSlot(EquipmentSlot.LEGS, blastLegs);
+        player.setItemSlot(EquipmentSlot.FEET, blastBoots);
         inv.setChanged();
     }
 
