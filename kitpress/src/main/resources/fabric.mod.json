@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "kitpress",
+  "version": "${version}",
+  "name": "KitPress",
+  "description": "Press V to receive the configured Minecraft 26.2 inventory kit.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.pluh.kitpress.KitPressClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
