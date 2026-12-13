@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -27,7 +27,7 @@ public final class KitPressClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("kitpress", "main"));
     private static final KeyMapping GIVE_KIT = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.kitpress.give", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, CATEGORY));
+            new KeyMapping("key.kitpress.give", InputConstants.Type.KEYSYM, InputConstants.KEY_V, CATEGORY));
 
     @Override
     public void onInitializeClient() {
@@ -40,8 +40,8 @@ public final class KitPressClient implements ClientModInitializer {
         if (client.player == null) return;
         MinecraftServer server = client.getSingleplayerServer();
         if (server == null) {
-            client.player.displayClientMessage(Component.literal(
-                    "KitPress only changes inventory in a singleplayer or LAN-hosted world."), false);
+            client.player.sendSystemMessage(Component.literal(
+                    "KitPress only changes inventory in a singleplayer or LAN-hosted world."));
             return;
         }
         UUID playerId = client.player.getUUID();
