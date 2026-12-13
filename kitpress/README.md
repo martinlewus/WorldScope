@@ -5,7 +5,7 @@ Press **V** to grant the configured kit.
 ## Requirements
 
 - Minecraft Java Edition 26.2
-- Fabric Loader 0.19.5
+- Fabric Loader 0.19.5+
 - Fabric API 0.161.1+26.2
 - Java 25
 - Your stack-size mod, to support the 128 / 256 / 512 counts
