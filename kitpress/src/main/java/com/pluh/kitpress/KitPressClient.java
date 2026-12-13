@@ -62,8 +62,7 @@ public final class KitPressClient implements ClientModInitializer {
 
     private static void applyKit(ServerPlayer player) {
         Inventory inv = player.getInventory();
-        for (int slot = 0; slot < 36; slot++) inv.setItem(slot, ItemStack.EMPTY);
-        player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        clearInventorySafely(player);
 
         ItemStack protHelmet = armor(player, Items.NETHERITE_HELMET, "protection", true, false);
         ItemStack protChest = armor(player, Items.NETHERITE_CHESTPLATE, "protection", false, false);
@@ -130,9 +129,9 @@ public final class KitPressClient implements ClientModInitializer {
 
         // Preserve existing Ender Chest contents when storing the rest of the
         // Blast Protection set. If it is full, safely drop the item at the player.
-        storeWithoutOverwrite(player, blastHelmet);
-        storeWithoutOverwrite(player, blastLegs);
-        storeWithoutOverwrite(player, blastBoots);
+        stashOrDrop(player, blastHelmet);
+        stashOrDrop(player, blastLegs);
+        stashOrDrop(player, blastBoots);
         inv.setChanged();
     }
 
@@ -173,7 +172,38 @@ public final class KitPressClient implements ClientModInitializer {
         inv.setItem(slot, stack);
     }
 
-    private static void storeWithoutOverwrite(ServerPlayer player, ItemStack stack) {
+    private static void clearInventorySafely(ServerPlayer player) {
+        Inventory inventory = player.getInventory();
+
+        // Move existing inventory stacks out before installing the fixed kit.
+        // Empty Ender Chest slots are used first; anything that does not fit
+        // is dropped at the player's feet rather than silently deleted.
+        for (int slot = 0; slot < 36; slot++) {
+            ItemStack existing = inventory.getItem(slot);
+            if (!existing.isEmpty()) {
+                ItemStack saved = existing.copy();
+                inventory.setItem(slot, ItemStack.EMPTY);
+                stashOrDrop(player, saved);
+            }
+        }
+
+        // Preserve currently worn equipment and offhand items too.
+        EquipmentSlot[] wornSlots = {
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS,
+                EquipmentSlot.FEET, EquipmentSlot.OFFHAND
+        };
+        for (EquipmentSlot slot : wornSlots) {
+            ItemStack existing = player.getItemBySlot(slot);
+            if (!existing.isEmpty()) {
+                ItemStack saved = existing.copy();
+                player.setItemSlot(slot, ItemStack.EMPTY);
+                stashOrDrop(player, saved);
+            }
+        }
+    }
+
+    private static void stashOrDrop(ServerPlayer player, ItemStack stack) {
+        if (stack.isEmpty()) return;
         Container enderChest = player.getEnderChestInventory();
         for (int slot = 0; slot < enderChest.getContainerSize(); slot++) {
             if (enderChest.getItem(slot).isEmpty()) {
