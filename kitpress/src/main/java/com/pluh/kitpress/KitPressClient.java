@@ -27,7 +27,7 @@ public final class KitPressClient implements ClientModInitializer {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("kitpress", "main"));
     private static final KeyMapping GIVE_KIT = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.kitpress.give", InputConstants.Type.KEYSYM, InputConstants.KEY_V, CATEGORY));
+            new KeyMapping("key.kitpress.give", InputConstants.Type.KEYBOARD, InputConstants.KEY_V, CATEGORY));
 
     @Override
     public void onInitializeClient() {
