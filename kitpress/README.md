@@ -20,7 +20,7 @@ Press **V** to grant the configured kit.
 
 - The inventory change is applied by the integrated server. It works in singleplayer and as a LAN host; it cannot grant items on a remote multiplayer server without server-side authorization.
 - The Protection IV set is equipped and also retained in row 2 so that the screenshot layout remains visible.
-- The Blast Protection IV chestplate is in hotbar slot 8. Its helmet, leggings, and boots go into the first three empty Ender Chest slots. Existing Ender Chest contents are never overwritten; if it is full, those items drop at your feet.
+- The Blast Protection IV chestplate is in hotbar slot 8. Its helmet, leggings, and boots go into empty Ender Chest slots. Before replacing the visible inventory, existing inventory, offhand, and worn armor are moved into empty Ender Chest slots; any overflow is dropped at your feet rather than silently deleted. Existing Ender Chest contents are never overwritten.
 - The Elytra is in row 2, slot 9. An Elytra and a chestplate cannot be equipped simultaneously.
 - Helmet extras: Respiration III and Aqua Affinity I. Boots extras: Feather Falling IV and Depth Strider III. All armor also receives Unbreaking III and Mending.
 - Quick Charge V is written onto the bow as requested; in vanilla, Quick Charge is normally a crossbow enchantment and does not make a bow function as a crossbow.
